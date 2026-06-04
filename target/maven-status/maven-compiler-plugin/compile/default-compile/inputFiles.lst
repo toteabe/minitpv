@@ -1,0 +1,10 @@
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/Main.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/config/DatabaseConnection.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/model/Product.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/model/Sale.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/model/SaleLine.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/repository/ProductRepository.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/repository/SaleRepository.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/service/ProductService.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/service/SaleService.java
+/home/user/vscodewrkspc/minTPV/src/main/java/com/tienda/tpv/ui/TerminalMenu.java

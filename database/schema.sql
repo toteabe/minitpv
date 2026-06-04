@@ -1,0 +1,32 @@
+-- Active: 1776416390178@@127.0.0.1@5432@minitpv
+DROP TABLE IF EXISTS sale_lines;
+DROP TABLE IF EXISTS sales;
+DROP TABLE IF EXISTS products;
+
+CREATE TABLE products (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    code VARCHAR(30) NOT NULL UNIQUE,
+    name VARCHAR(120) NOT NULL,
+    description TEXT,
+    price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
+    stock INT NOT NULL CHECK (stock >= 0),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE sales (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sale_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    subtotal NUMERIC(10, 2) NOT NULL CHECK (subtotal >= 0),
+    tax NUMERIC(10, 2) NOT NULL CHECK (tax >= 0),
+    total NUMERIC(10, 2) NOT NULL CHECK (total >= 0)
+);
+
+CREATE TABLE sale_lines (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sale_id BIGINT NOT NULL REFERENCES sales(id) ON DELETE CASCADE,
+    product_id BIGINT NOT NULL REFERENCES products(id),
+    quantity INT NOT NULL CHECK (quantity > 0),
+    unit_price NUMERIC(10, 2) NOT NULL CHECK (unit_price >= 0),
+    line_total NUMERIC(10, 2) NOT NULL CHECK (line_total >= 0)
+);
